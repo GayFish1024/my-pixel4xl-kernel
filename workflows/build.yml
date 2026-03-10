@@ -19,6 +19,6 @@ jobs:
           android-version: 14
           aosp-clang-version: r450784d
           # 关键：这里填入我们之前讨论的修复标志
-          extra-cmd: LLVM_IAS=0 
+          extra-make-args: LLVM_IAS=0 
           ksu: true
           ksu-version: v0.9.5
