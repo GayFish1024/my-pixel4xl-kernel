@@ -1,0 +1,24 @@
+name: Build KernelSU for Pixel 4 XL
+on:
+  workflow_dispatch: # 允许手动点击运行
+
+jobs:
+  build-kernel:
+    name: Build Kernel
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build
+        uses: dabao1955/kernel_build_action@main
+        with:
+          kernel-url: https://github.com/LineageOS/android_kernel_google_msm-4.14
+          kernel-branch: lineage-21
+          config: floral_defconfig
+          arch: arm64
+          aosp-gcc: true
+          aosp-clang: true
+          android-version: 14
+          aosp-clang-version: r450784d
+          # 关键：这里填入我们之前讨论的修复标志
+          extra-cmd: LLVM_IAS=0 
+          ksu: true
+          ksu-version: v0.9.5
